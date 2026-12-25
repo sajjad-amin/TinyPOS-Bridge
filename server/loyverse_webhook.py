@@ -51,14 +51,16 @@ def format_receipt(receipt):
         "فاتورة بيع",
         "--------------------------",
         f"رقم الفاتورة: {receipt.get('receipt_number', '-')}",
+        "--------------------------",
     ]
-
-    lines.append("--------------------------")
 
     for item in receipt.get("line_items", []):
         name = item.get("item_name") or item.get("name") or "مادة"
         qty = item.get("quantity", 1)
-        price = item.get("line_total", item.get("total_money", item.get("price", 0)))
+        price = item.get(
+            "line_total",
+            item.get("total_money", item.get("price", 0))
+        )
         lines.append(f"{name} x{qty}  {price}")
 
     lines.extend([
@@ -118,10 +120,11 @@ async def loyverse_webhook(
                 continue
 
             text = format_receipt(receipt)
+
             bitmap = printer_ble.render_text_to_bitmap(
                 text,
                 font_size=22,
-                strength=7,
+                strength=4,
             )
 
             job_id = str(uuid.uuid4())
@@ -132,7 +135,7 @@ async def loyverse_webhook(
                 status="printing",
                 api_key="web_ui",
                 image=bitmap,
-                strength=7,
+                strength=4,
                 scale=1.0,
                 autocrop=True,
                 keep_job=False,
