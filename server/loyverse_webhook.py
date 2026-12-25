@@ -1,4 +1,3 @@
-
 import os
 import hmac
 import uuid
@@ -123,7 +122,7 @@ async def loyverse_webhook(
 
             bitmap = printer_ble.render_text_to_bitmap(
                 text,
-                font_size=22,
+                font_size=36,
                 strength=4,
             )
 
